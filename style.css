@@ -1,0 +1,1109 @@
+/* MedVoice AI - Stylesheet */
+
+/* Google Fonts & Icons */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons+Round');
+
+:root {
+  /* Material 3 Palette - Light Theme */
+  --md-primary: #1976D2;
+  --md-primary-rgb: 25, 118, 210;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #D1E4FF;
+  --md-on-primary-container: #001D36;
+  
+  --md-secondary: #4CAF50;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #C8E6C9;
+  --md-on-secondary-container: #0A2F0D;
+  
+  --md-error: #BA1A1A;
+  --md-on-error: #FFFFFF;
+  
+  --md-background: #F8F9FC;
+  --md-on-background: #1A1C1E;
+  --md-surface: #FFFFFF;
+  --md-on-surface: #1A1C1E;
+  --md-surface-variant: #F1F3F9;
+  --md-on-surface-variant: #43474E;
+  --md-outline: #73777F;
+  
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  
+  --transition-normal: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+/* Dark Mode Palette */
+body.dark-theme {
+  --md-background: #0f111a;
+  --md-on-background: #e2e2e6;
+  --md-surface: #171b26;
+  --md-on-surface: #e2e2e6;
+  --md-surface-variant: #232a3b;
+  --md-on-surface-variant: #c3c7d0;
+  --md-outline: #8d9199;
+  --md-primary-container: #00497e;
+  --md-on-primary-container: #d1e4ff;
+  --md-secondary-container: #00531a;
+  --md-on-secondary-container: #c8e6c9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background: #121214;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: var(--md-on-background);
+  overflow: hidden;
+}
+
+/* Phone Bezel Frame for Desktop Demo */
+.phone-wrapper {
+  width: 385px;
+  height: 812px;
+  border-radius: 48px;
+  border: 12px solid #2d3139;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+  background: var(--md-background);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s;
+}
+
+/* Phone Notch */
+.phone-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 25px;
+  background: #2d3139;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  z-index: 1000;
+}
+
+/* Screen Shell Container */
+#app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* App Header */
+.app-header {
+  height: 70px;
+  padding: 25px 16px 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--md-background);
+  z-index: 100;
+  transition: var(--transition-normal);
+}
+
+.app-header .header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--md-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-action-btn {
+  background: var(--md-surface-variant);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-on-surface);
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.header-action-btn:active {
+  transform: scale(0.9);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+/* Screen Management */
+.screen {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 16px;
+  padding-bottom: 90px; /* Space for speaking caption and mic */
+  background: var(--md-background);
+  position: absolute;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Splash Screen (Special case, fills phone) */
+#screen-splash {
+  top: 0;
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 16px;
+  background: linear-gradient(135deg, var(--md-primary) 0%, #0d47a1 100%);
+  color: white;
+}
+
+#screen-splash .logo-container {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+#screen-splash .logo-icon {
+  font-size: 84px;
+  color: white;
+  animation: logoPulse 2s infinite ease-in-out;
+}
+
+#screen-splash .logo-ring {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  animation: ripple 2s infinite linear;
+}
+
+#screen-splash h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+#screen-splash p {
+  font-size: 16px;
+  opacity: 0.8;
+  margin-top: 8px;
+}
+
+/* Language Selection Card Styling */
+.lang-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.lang-card {
+  background: var(--md-surface);
+  border: 2px solid var(--md-surface-variant);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+
+.lang-card:hover, .lang-card:active {
+  transform: translateY(-2px);
+  border-color: var(--md-primary);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.lang-card .lang-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lang-card .lang-flag {
+  font-size: 32px;
+}
+
+.lang-card .lang-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.lang-card .lang-native {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.lang-card .lang-name {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.lang-card .check-circle {
+  font-size: 28px;
+  color: var(--md-primary);
+  opacity: 0;
+  transition: var(--transition-normal);
+}
+
+.lang-card.selected {
+  border-color: var(--md-primary);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.lang-card.selected .check-circle {
+  opacity: 1;
+}
+
+/* Section Header Typography */
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 16px 0 8px 4px;
+  color: var(--md-on-surface-variant);
+}
+
+.instruction-banner {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.4;
+}
+
+.instruction-banner i {
+  font-size: 28px;
+  color: var(--md-primary);
+  flex-shrink: 0;
+}
+
+.instruction-banner p {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Home Screen Grid Layout */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.home-card {
+  background: var(--md-surface);
+  border-radius: var(--radius-md);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid var(--md-surface-variant);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+
+.home-card.span-2 {
+  grid-column: span 2;
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 18px 24px;
+  gap: 20px;
+}
+
+.home-card i {
+  font-size: 38px;
+  margin-bottom: 12px;
+  color: var(--md-primary);
+  transition: var(--transition-normal);
+}
+
+.home-card.span-2 i {
+  margin-bottom: 0;
+  font-size: 40px;
+}
+
+.home-card.emergency-card {
+  background: #FFEBEE;
+  border-color: #FFCDD2;
+}
+
+body.dark-theme .home-card.emergency-card {
+  background: #3e1e22;
+  border-color: #5c2429;
+}
+
+.home-card.emergency-card i {
+  color: var(--md-error);
+}
+
+.home-card.emergency-card span {
+  color: var(--md-error);
+  font-weight: 700;
+}
+
+.home-card span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+}
+
+.home-card:active {
+  transform: scale(0.95);
+  background: var(--md-surface-variant);
+}
+
+/* Scan Medicine Camera Styling */
+.camera-container {
+  width: 100%;
+  height: 320px;
+  background: #000;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-lg);
+}
+
+.camera-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: rgba(255,255,255,0.7);
+  background: radial-gradient(circle, #232a3b 0%, #0c0f17 100%);
+  text-align: center;
+  padding: 24px;
+}
+
+.camera-placeholder i {
+  font-size: 64px;
+  margin-bottom: 12px;
+  color: var(--md-primary);
+  animation: pulseGradual 2s infinite;
+}
+
+/* Scanning Box Bounding Overlays */
+.scan-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 24px solid rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.scan-frame {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+  border: 4px dashed var(--md-secondary);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+  transition: var(--transition-normal);
+}
+
+.scan-frame.scanning {
+  border-color: var(--md-primary);
+  animation: borderFlicker 1.5s infinite alternate;
+}
+
+.scan-frame.success {
+  border-color: var(--md-secondary);
+  background: rgba(76, 175, 80, 0.15);
+}
+
+/* Laser Scanning Line */
+.laser-line {
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  width: 90%;
+  height: 4px;
+  background: var(--md-secondary);
+  border-radius: 2px;
+  box-shadow: 0 0 12px var(--md-secondary);
+  animation: laserScan 2.5s infinite linear;
+  display: none;
+}
+
+.scanning .laser-line {
+  display: block;
+}
+
+/* Medicine Bounding Box Mockup */
+.ocr-bounding-box {
+  position: absolute;
+  border: 2px solid var(--md-primary);
+  background: rgba(25, 118, 210, 0.2);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  pointer-events: none;
+  animation: popScale 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  opacity: 0;
+}
+
+/* Medicine Detail Panel */
+.med-detail-card {
+  background: var(--md-surface);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-top: 10px;
+  border: 1px solid var(--md-surface-variant);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.med-header-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.med-thumb {
+  width: 70px;
+  height: 70px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  background: var(--md-surface-variant);
+  box-shadow: var(--shadow-sm);
+}
+
+.med-title-block {
+  flex: 1;
+}
+
+.med-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--md-primary);
+}
+
+.med-strength {
+  font-size: 14px;
+  color: var(--md-on-surface-variant);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.med-purpose-pill {
+  display: inline-block;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* Timeline Schedules */
+.dosage-timeline {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  background: var(--md-surface-variant);
+  padding: 12px;
+  border-radius: var(--radius-md);
+}
+
+.timeline-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.timeline-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--md-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-outline);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+
+.timeline-slot.active .timeline-icon-box {
+  background: var(--md-secondary);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(76,175,80,0.4);
+}
+
+.timeline-slot span {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.timeline-slot.active span {
+  opacity: 1;
+  color: var(--md-secondary);
+  font-weight: 700;
+}
+
+.food-timing-badge {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Accessible Medicine Card list */
+.med-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saved-med-card {
+  background: var(--md-surface);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  border: 1px solid var(--md-surface-variant);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: var(--transition-normal);
+}
+
+.saved-med-card:active {
+  transform: scale(0.98);
+  background: var(--md-surface-variant);
+}
+
+.saved-med-card .med-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.saved-med-info {
+  flex: 1;
+}
+
+.saved-med-info h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--md-primary);
+}
+
+.saved-med-info p {
+  font-size: 13px;
+  color: var(--md-on-surface-variant);
+  margin-top: 2px;
+}
+
+.delete-btn {
+  background: #FFEBEE;
+  color: var(--md-error);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.delete-btn:active {
+  transform: scale(0.85);
+  background: var(--md-error);
+  color: white;
+}
+
+/* Action Buttons (Large, high contrast) */
+.btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+
+.btn-primary {
+  background: var(--md-primary);
+  color: white;
+}
+
+.btn-primary:active {
+  background: #115293;
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--md-secondary);
+  color: white;
+}
+
+.btn-secondary:active {
+  background: #388E3C;
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--md-outline);
+  color: var(--md-on-surface);
+}
+
+.btn-outline:active {
+  background: var(--md-surface-variant);
+}
+
+.action-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.action-row .btn {
+  flex: 1;
+}
+
+/* Text-to-speech Speaking Caption Bar */
+.caption-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 85px; /* Sits above the mic or navigation bar */
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-lg);
+  z-index: 900;
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.caption-bar.visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.caption-bar i.volume-icon {
+  font-size: 24px;
+  color: var(--md-secondary);
+  animation: volumeBounce 1s infinite alternate;
+}
+
+.caption-bar .caption-text {
+  flex: 1;
+}
+
+/* Microphone/Voice-Control Pill */
+.voice-mic-pill {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--md-primary);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-lg);
+  z-index: 900;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.voice-mic-pill span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.voice-mic-pill i {
+  font-size: 20px;
+}
+
+.voice-mic-pill.listening {
+  background: var(--md-error);
+  animation: pulseRed 1.5s infinite;
+}
+
+/* Custom Notification Toast */
+.toast-alert {
+  position: absolute;
+  top: 85px;
+  left: 16px;
+  right: 16px;
+  background: var(--md-surface);
+  border-left: 5px solid var(--md-secondary);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateY(-50px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1001;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast-alert.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-alert i {
+  font-size: 28px;
+  color: var(--md-secondary);
+}
+
+.toast-alert div {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Emergency Screen Call Cards */
+.emergency-btn-huge {
+  background: var(--md-surface);
+  border: 3px solid var(--md-error);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--md-error);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+
+.emergency-btn-huge i {
+  font-size: 54px;
+  animation: callShake 2s infinite ease-in-out;
+}
+
+.emergency-btn-huge span {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.emergency-btn-huge:active {
+  background: var(--md-error);
+  color: white;
+  transform: scale(0.95);
+}
+
+/* Settings List Styles */
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.setting-item {
+  background: var(--md-surface);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--md-surface-variant);
+  box-shadow: var(--shadow-sm);
+}
+
+.setting-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.setting-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.setting-desc {
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+  opacity: 0.8;
+}
+
+/* Slider, Toggle input customizations */
+.setting-slider {
+  width: 120px;
+  accent-color: var(--md-primary);
+}
+
+/* Switch styling */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider-toggle {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--md-outline);
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider-toggle:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider-toggle {
+  background-color: var(--md-primary);
+}
+
+input:checked + .slider-toggle:before {
+  transform: translateX(24px);
+}
+
+/* Caregiver Panel Inputs */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+}
+
+.form-input, .form-select {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--md-outline);
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-size: 16px;
+  outline: none;
+  transition: var(--transition-normal);
+}
+
+.form-input:focus, .form-select:focus {
+  border-color: var(--md-primary);
+}
+
+/* History Log List */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: var(--md-surface-variant);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.history-item {
+  font-size: 13px;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Simulated Scan Settings Bar */
+.scan-control-panel {
+  background: var(--md-surface-variant);
+  padding: 14px;
+  border-radius: var(--radius-md);
+  margin-top: 10px;
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes logoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes laserScan {
+  0% { top: 10%; }
+  50% { top: 85%; }
+  100% { top: 10%; }
+}
+
+@keyframes borderFlicker {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+@keyframes popScale {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulseGradual {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(186, 26, 26, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+}
+
+@keyframes volumeBounce {
+  0% { transform: scaleY(0.8); }
+  100% { transform: scaleY(1.2); }
+}
+
+@keyframes callShake {
+  0%, 100% { transform: rotate(0); }
+  10%, 30%, 50%, 70%, 90% { transform: rotate(-8deg); }
+  20%, 40%, 60%, 80% { transform: rotate(8deg); }
+}
+
+/* Responsive Handling (Scale bezel-less on narrow viewports) */
+@media (max-width: 480px) {
+  body {
+    background: var(--md-background);
+  }
+  .phone-wrapper {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .phone-wrapper::before {
+    display: none; /* Hide notch on real phone screen */
+  }
+}

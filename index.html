@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedVoice AI – Smart Medical Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Phone wrapper frame (centers as phone on desktop, scales full-screen on mobile) -->
+  <div class="phone-wrapper">
+    <div id="app-container">
+
+      <!-- Universal Header -->
+      <header id="app-header" class="app-header" style="display: none;">
+        <button class="header-action-btn" id="btn-header-back">
+          <i class="material-icons-round">arrow_back</i>
+        </button>
+        <span class="header-title" id="header-title-text">
+          <i class="material-icons-round">medical_services</i> MedVoice AI
+        </span>
+        <button class="header-action-btn" id="btn-header-home">
+          <i class="material-icons-round">home</i>
+        </button>
+      </header>
+
+      <!-- Toast Alert Notification -->
+      <div id="toast-alert" class="toast-alert">
+        <i class="material-icons-round" id="toast-icon">check_circle</i>
+        <div id="toast-text">Medicine Saved.</div>
+      </div>
+
+      <!-- 1. SPLASH SCREEN -->
+      <div id="screen-splash" class="screen active">
+        <div class="logo-container">
+          <div class="logo-ring"></div>
+          <i class="material-icons-round logo-icon">settings_voice</i>
+        </div>
+        <h1>MedVoice AI</h1>
+        <p>Smart Medical Assistant</p>
+        <p style="font-size: 13px; opacity: 0.6; margin-top: 40px;">Voice-First Technology</p>
+      </div>
+
+      <!-- 2. LANGUAGE SELECTION SCREEN -->
+      <div id="screen-language" class="screen">
+        <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 8px; text-align: center;">Select Your Language</h2>
+        <p style="text-align: center; opacity: 0.7; margin-bottom: 24px; font-size: 15px;">ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ / अपनी भाषा चुनें</p>
+        
+        <div class="lang-container">
+          <div class="lang-card" data-lang="kn">
+            <div class="lang-info">
+              <span class="lang-flag">ಕನ್ನಡ</span>
+              <div class="lang-text">
+                <span class="lang-native">ಕನ್ನಡ</span>
+                <span class="lang-name">Kannada (Karnataka)</span>
+              </div>
+            </div>
+            <i class="material-icons-round check-circle">check_circle</i>
+          </div>
+
+          <div class="lang-card" data-lang="te">
+            <div class="lang-info">
+              <span class="lang-flag">తెలుగు</span>
+              <div class="lang-text">
+                <span class="lang-native">తెలుగు</span>
+                <span class="lang-name">Telugu (Andhra/Telangana)</span>
+              </div>
+            </div>
+            <i class="material-icons-round check-circle">check_circle</i>
+          </div>
+
+          <div class="lang-card" data-lang="hi">
+            <div class="lang-info">
+              <span class="lang-flag">हिंदी</span>
+              <div class="lang-text">
+                <span class="lang-native">हिंदी</span>
+                <span class="lang-name">Hindi (North India)</span>
+              </div>
+            </div>
+            <i class="material-icons-round check-circle">check_circle</i>
+          </div>
+
+          <div class="lang-card" data-lang="en">
+            <div class="lang-info">
+              <span class="lang-flag">EN</span>
+              <div class="lang-text">
+                <span class="lang-native">English</span>
+                <span class="lang-name">English (India/US)</span>
+              </div>
+            </div>
+            <i class="material-icons-round check-circle">check_circle</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. HOME SCREEN -->
+      <div id="screen-home" class="screen">
+        <div class="instruction-banner" id="home-instruction-banner">
+          <i class="material-icons-round">record_voice_over</i>
+          <div>
+            <p id="home-instruction-text">Tap "Scan Medicine" to take a picture of your tablets.</p>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <div class="home-card span-2" id="card-goto-scan">
+            <i class="material-icons-round" style="color: #4CAF50;">photo_camera</i>
+            <div style="display:flex; flex-direction:column; align-items:flex-start;">
+              <span style="font-size: 18px; font-weight: 700;" data-string="scanTitle">📷 Scan Medicine</span>
+              <span style="font-size: 13px; opacity: 0.7; font-weight: normal; margin-top:2px;">Identify strip using camera</span>
+            </div>
+          </div>
+
+          <div class="home-card" id="card-goto-saved">
+            <i class="material-icons-round">medication</i>
+            <span data-string="savedTitle">💊 My Medicines</span>
+          </div>
+
+          <div class="home-card" id="card-goto-reminders">
+            <i class="material-icons-round">alarm</i>
+            <span data-string="remindersTitle">⏰ Reminders</span>
+          </div>
+
+          <div class="home-card" id="card-goto-caregiver">
+            <i class="material-icons-round">supervisor_account</i>
+            <span data-string="caregiverTitle">👨⚕️ Caregiver Mode</span>
+          </div>
+
+          <div class="home-card" id="card-goto-settings">
+            <i class="material-icons-round">settings</i>
+            <span data-string="settingsTitle">⚙ Settings</span>
+          </div>
+
+          <div class="home-card span-2 emergency-card" id="card-goto-emergency">
+            <i class="material-icons-round">emergency</i>
+            <div style="display:flex; flex-direction:column; align-items:flex-start;">
+              <span style="font-size: 18px; font-weight: 700;" data-string="emergencyTitle">🚑 Emergency Help</span>
+              <span style="font-size: 13px; opacity: 0.8; font-weight: normal; margin-top:2px;">Call ambulance, doctor, or family</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. SCAN MEDICINE SCREEN -->
+      <div id="screen-scan" class="screen">
+        <div class="camera-container" id="camera-frame">
+          <video id="webcam-stream" class="camera-feed" autoplay playsinline muted style="display:none;"></video>
+          <div class="camera-placeholder" id="camera-placeholder">
+            <i class="material-icons-round">photo_camera</i>
+            <span data-string="noCamera">Camera feed loading...</span>
+          </div>
+          <div class="scan-overlay"></div>
+          <div class="scan-frame" id="scan-frame-box">
+            <div class="laser-line"></div>
+            <!-- Bounding Box (hidden initially) -->
+            <div id="ocr-mock-bound" class="ocr-bounding-box" style="top: 130px; left: 60px; width: 150px; height: 35px; display: none;">Paracetamol 650mg</div>
+          </div>
+        </div>
+
+        <p class="section-title" data-string="cameraPrompt" style="text-align: center; margin-bottom: 16px;">Align medicine strip in the frame</p>
+
+        <!-- Simulated Scan Control Panel for Exhibition Demos -->
+        <div class="scan-control-panel">
+          <div class="form-group">
+            <label class="form-label" data-string="simulateSelect">Select Medicine to Simulate Scan</label>
+            <select class="form-select" id="scan-simulator-select">
+              <!-- Dynamically populated in app.js -->
+            </select>
+          </div>
+          
+          <button class="btn btn-primary" id="btn-trigger-scan" style="margin-top: 10px;">
+            <i class="material-icons-round">document_scanner</i> <span id="scan-btn-text">Start OCR Scan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. MEDICINE DETAIL SCREEN -->
+      <div id="screen-med-detail" class="screen">
+        <div class="med-detail-card" id="detail-card">
+          <div class="med-header-block">
+            <img src="" alt="Medicine" class="med-thumb" id="detail-med-img">
+            <div class="med-title-block">
+              <div class="med-name" id="detail-med-name">Paracetamol</div>
+              <div class="med-strength" id="detail-med-strength">650 mg</div>
+              <div class="med-purpose-pill" id="detail-med-purpose">Fever & Pain</div>
+            </div>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--md-surface-variant);">
+
+          <div>
+            <h3 class="section-title" data-string="dosageTime" style="margin: 0 0 10px 0;">Dosage Timeline</h3>
+            <div class="dosage-timeline">
+              <div class="timeline-slot" id="slot-morning">
+                <div class="timeline-icon-box"><i class="material-icons-round">light_mode</i></div>
+                <span data-string="morning">Morning</span>
+              </div>
+              <div class="timeline-slot" id="slot-afternoon">
+                <div class="timeline-icon-box"><i class="material-icons-round">wb_sunny</i></div>
+                <span data-string="afternoon">Afternoon</span>
+              </div>
+              <div class="timeline-slot" id="slot-night">
+                <div class="timeline-icon-box"><i class="material-icons-round">bedtime</i></div>
+                <span data-string="night">Night</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-timing-badge" id="detail-food-badge">
+            <i class="material-icons-round">restaurant</i>
+            <span id="detail-food-text">Take After Food</span>
+          </div>
+
+          <div style="background: #FFF9C4; color: #5D4037; padding: 14px; border-radius: var(--radius-sm); display: flex; gap: 10px;" id="warning-box">
+            <i class="material-icons-round" style="color: #F57F17; flex-shrink:0;">warning</i>
+            <div>
+              <strong data-string="warnings">Warnings:</strong>
+              <div style="font-size: 13px; margin-top: 4px; line-height: 1.4;" id="detail-med-warnings">Do not drink alcohol.</div>
+            </div>
+          </div>
+
+          <div style="font-size: 14px; line-height: 1.5; color: var(--md-on-surface-variant);">
+            <strong data-string="sideEffects">Side Effects:</strong> <span id="detail-med-sideeffects">None expected.</span>
+          </div>
+
+          <div style="font-size: 14px; line-height: 1.5; color: var(--md-on-surface-variant);">
+            <strong data-string="doctorAdvice">Doctor's Advice:</strong> <span id="detail-med-advice">Keep hydrated.</span>
+          </div>
+        </div>
+
+        <div class="action-row" style="margin-top: 20px;">
+          <button class="btn btn-secondary" id="btn-detail-save">
+            <i class="material-icons-round">check_circle</i> <span data-string="yesBtn">Yes, Save</span>
+          </button>
+          <button class="btn btn-outline" id="btn-detail-repeat">
+            <i class="material-icons-round">volume_up</i> <span data-string="repeatBtn">Repeat</span>
+          </button>
+        </div>
+        <button class="btn btn-outline" id="btn-detail-cancel" style="margin-top: 10px; border-color: var(--md-error); color: var(--md-error);">
+          <i class="material-icons-round">cancel</i> <span data-string="noBtn">No, Cancel</span>
+        </button>
+      </div>
+
+      <!-- 6. MY MEDICINES SCREEN -->
+      <div id="screen-saved-meds" class="screen">
+        <div class="instruction-banner">
+          <i class="material-icons-round">info</i>
+          <div>
+            <p>Tap a medicine to hear its information and voice instructions again.</p>
+          </div>
+        </div>
+        
+        <div class="med-list-container" id="saved-meds-list">
+          <!-- Dynamically populated in app.js -->
+        </div>
+      </div>
+
+      <!-- 7. REMINDERS SCREEN -->
+      <div id="screen-reminders" class="screen">
+        <div class="med-detail-card" style="margin-bottom: 20px;">
+          <h3 style="font-weight: 700; margin-bottom: 12px; color: var(--md-primary);">Add Alarm Reminder</h3>
+          
+          <div class="form-group">
+            <label class="form-label">Choose Medicine</label>
+            <select class="form-select" id="reminder-med-select">
+              <!-- Populate dynamically -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Set Timing Alarms</label>
+            <div style="display: flex; flex-direction:column; gap: 10px; margin-top: 4px;">
+              <label style="display: flex; align-items:center; gap: 12px; font-size: 16px; cursor:pointer;">
+                <input type="checkbox" id="rem-check-morning" style="width:20px; height:20px; accent-color: var(--md-primary);" checked>
+                <i class="material-icons-round" style="color: #FFB300;">light_mode</i> Morning (08:00 AM)
+              </label>
+              <label style="display: flex; align-items:center; gap: 12px; font-size: 16px; cursor:pointer;">
+                <input type="checkbox" id="rem-check-afternoon" style="width:20px; height:20px; accent-color: var(--md-primary);">
+                <i class="material-icons-round" style="color: #FB8C00;">wb_sunny</i> Afternoon (01:00 PM)
+              </label>
+              <label style="display: flex; align-items:center; gap: 12px; font-size: 16px; cursor:pointer;">
+                <input type="checkbox" id="rem-check-night" style="width:20px; height:20px; accent-color: var(--md-primary);" checked>
+                <i class="material-icons-round" style="color: #3949AB;">bedtime</i> Night (08:30 PM)
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btn-save-reminder">
+            <i class="material-icons-round">alarm_add</i> Create Reminder Alarm
+          </button>
+        </div>
+
+        <h3 class="section-title">Active Reminder Alarms</h3>
+        <div id="reminders-list" style="display:flex; flex-direction:column; gap: 10px;">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- 8. CAREGIVER MODE SCREEN -->
+      <div id="screen-caregiver" class="screen">
+        <p style="opacity: 0.8; font-size: 14px; margin-bottom: 16px;" data-string="caregiverDesc">
+          Add, Edit, and Manage patient medicine database and sync reports
+        </p>
+
+        <div class="med-detail-card" style="margin-bottom: 20px;">
+          <h3 style="font-weight: 700; margin-bottom: 12px; color: var(--md-primary);" data-string="addMed">Add New Custom Medicine</h3>
+          
+          <div class="form-group">
+            <label class="form-label">Medicine Name</label>
+            <input type="text" class="form-input" id="cg-med-name" placeholder="e.g. Ibuprofen">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Strength / Dosage (mg)</label>
+            <input type="text" class="form-input" id="cg-med-strength" placeholder="e.g. 400 mg">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Purpose (English)</label>
+            <input type="text" class="form-input" id="cg-med-purpose" placeholder="e.g. Pain relief">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Food Timing</label>
+            <select class="form-select" id="cg-med-food">
+              <option value="after">After Food</option>
+              <option value="before">Before Food</option>
+              <option value="either">With or Without Food</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Active Schedule</label>
+            <div style="display:flex; gap: 16px; margin-top:4px;">
+              <label><input type="checkbox" id="cg-time-morning" checked> Morning</label>
+              <label><input type="checkbox" id="cg-time-afternoon"> Afternoon</label>
+              <label><input type="checkbox" id="cg-time-night" checked> Night</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Custom Voice Announcement Script (English)</label>
+            <textarea class="form-input" id="cg-med-voicescript" rows="3" placeholder="This is Ibuprofen. Used for pain relief. Take one tablet after food..."></textarea>
+          </div>
+
+          <button class="btn btn-secondary" id="btn-cg-add-med">
+            <i class="material-icons-round">add_circle</i> Add to Database
+          </button>
+        </div>
+
+        <h3 class="section-title" data-string="historyTitle">Patient History Logs</h3>
+        <div class="history-list" id="caregiver-history-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- 9. EMERGENCY HELP SCREEN -->
+      <div id="screen-emergency" class="screen">
+        <div class="instruction-banner" style="background:#FFEBEE; color:#C62828; border-color:#FFCDD2;">
+          <i class="material-icons-round" style="color:#D32F2F;">report</i>
+          <div>
+            <p style="font-weight: 700;">Emergency Hotline Options</p>
+            <p style="font-size:14px; opacity:0.8; margin-top:2px;">Tap any of the red options below to automatically trigger a call help sequence.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 10px;">
+          <button class="emergency-btn-huge" data-call="caregiver">
+            <i class="material-icons-round">supervisor_account</i>
+            <span data-string="callCaregiver">Call Caregiver</span>
+          </button>
+
+          <button class="emergency-btn-huge" data-call="doctor">
+            <i class="material-icons-round">local_hospital</i>
+            <span data-string="callDoctor">Call Doctor</span>
+          </button>
+
+          <button class="emergency-btn-huge" data-call="ambulance">
+            <i class="material-icons-round">emergency_share</i>
+            <span data-string="callAmbulance">Call Ambulance</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 10. SETTINGS SCREEN -->
+      <div id="screen-settings" class="screen">
+        <div class="settings-list">
+          
+          <div class="setting-item">
+            <div class="setting-details">
+              <span class="setting-name">App Language / ಭಾಷೆ</span>
+              <span class="setting-desc">Selected speech translation</span>
+            </div>
+            <select class="form-select" id="settings-lang-select" style="padding: 6px 12px; font-size:14px;">
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-details">
+              <span class="setting-name" data-string="voiceSpeed">Voice Speed</span>
+              <span class="setting-desc">Adjust speaking rate</span>
+            </div>
+            <input type="range" class="setting-slider" id="settings-voice-speed" min="0.5" max="1.5" step="0.1" value="0.9">
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-details">
+              <span class="setting-name" data-string="volume">Volume</span>
+              <span class="setting-desc">Speech volume level</span>
+            </div>
+            <input type="range" class="setting-slider" id="settings-voice-volume" min="0" max="1" step="0.1" value="1">
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-details">
+              <span class="setting-name" data-string="darkMode">Dark Mode</span>
+              <span class="setting-desc">Toggle color theme</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settings-dark-mode">
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="setting-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+            <div class="setting-details">
+              <span class="setting-name" data-string="offlineDb">Offline Database Update</span>
+              <span class="setting-desc" id="offline-sync-status">Database is up to date</span>
+            </div>
+            <button class="btn btn-outline" id="btn-sync-db" style="padding: 8px; font-size: 13px; border-radius: var(--radius-sm);">
+              <i class="material-icons-round" style="font-size:16px;">sync</i> Force Sync Data
+            </button>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-details">
+              <span class="setting-name" data-string="offlineMode">Offline Mode Status</span>
+              <span class="setting-desc" data-string="active">Active (Working Offline)</span>
+            </div>
+            <i class="material-icons-round" style="color:var(--md-secondary); font-size:28px;">cloud_off</i>
+          </div>
+
+          <div class="setting-item" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+            <div class="setting-details">
+              <span class="setting-name" data-string="about">About MedVoice AI</span>
+              <span class="setting-desc" data-string="aboutText" style="line-height: 1.4;">
+                Voice-first smart medical assistant designed for illiterate and elderly users. Works completely offline.
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Persistent AI Subtitles & Caption Bar (pops up whenever speech synth speaks) -->
+      <div id="caption-overlay" class="caption-bar">
+        <i class="material-icons-round volume-icon">volume_up</i>
+        <span id="caption-text" class="caption-text">Welcome to MedVoice AI. Loading system...</span>
+      </div>
+
+      <!-- Persistent Voice Mic Listening Indicator (pulsing mic pill for user commands) -->
+      <div id="voice-mic-pill" class="voice-mic-pill" style="display: none;">
+        <i class="material-icons-round" id="mic-icon">mic</i>
+        <span id="voice-mic-text">Speak: Yes, No, Repeat</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Load Database first, then App Script -->
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
